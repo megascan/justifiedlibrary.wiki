@@ -1,5 +1,3 @@
-# Coding Standards with Justified Library
-
 When coding using this library, it's important to follow these guidelines in order to avoid problems.
 
 # Addon Structure
