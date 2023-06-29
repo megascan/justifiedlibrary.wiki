@@ -3,7 +3,9 @@ Justified Networking or jNet is a Networking system with Built in Rate-limiting 
 Notice: jNet is not currently capable of networking Entities, when networking entities use `ent:EntIndex()` and `Entity(buffer.yourvalue)`
 to get the Entity again on the other end.
 
-# Subscribing (similar to **net.Receive**)
+# Subscribing
+Bellow are code snippets used for subscribing to Networks using jNet
+
 ## Server
 ```
 // Name:  jnet.subscribe
