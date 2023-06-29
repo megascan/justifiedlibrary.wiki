@@ -1,4 +1,4 @@
-When coding using this library, it's important to follow these guidelines in order to avoid problems.
+When coding using this library, it's important to follow the following guidelines in order to avoid problems.
 
 # Addon Structure
 When making an addon follow this structure, to ensure no issues arise.
