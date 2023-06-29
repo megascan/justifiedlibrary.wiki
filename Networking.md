@@ -1,6 +1,7 @@
 # Justified Networking
 Justified Networking or jNet is a Networking system with Built in Rate-limiting functionality and Anti-Exploit.
-
+Notice: jNet is not currently capable of networking Entities, when networking entities use `ent:EntIndex()` and `Entity(buffer.yourvalue)`
+to get the Entity again on the other end.
 
 ### Subscribing to a network (similar to **net.Receive**)
 ```
