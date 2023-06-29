@@ -27,3 +27,25 @@ jnet.subscribe("YourAddon.Functionality", function(buffer)
     // process the buffer table
 end)
 ```
+
+# Sending Data
+Bellow are code snippets used for sending data to Networks using jNet
+
+## Server
+```
+// Name:  jnet.send
+// Realm: Server
+// Sig:   jnet.send(unique_identifier, buffer (table), ply (single/table))
+// The target can be player, {players} or nil which will broadcast the network
+
+jnet.send("YourAddon.Functionality", {1,2,3,4}, ply)
+```
+
+## Client
+```
+// Name:  jnet.send
+// Realm: Client
+// Sig:   jnet.send(unique_identifier, buffer (table))
+
+jnet.send("YourAddon.Functionality", {1,2,3,4})
+```
