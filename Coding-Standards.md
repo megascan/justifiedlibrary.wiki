@@ -6,8 +6,8 @@ When making an addon follow this structure, to ensure no issues arise.
 If you are following this structure you can 100% ensure the entirety of the Library is fully loaded and ready for use.
 
 ```
-📁Addons
- └📁YourAddon
+📁addons
+ └📁your_addon
    └📁lua
      └📁jlib
        └📁extensions
