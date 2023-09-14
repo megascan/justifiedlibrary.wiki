@@ -133,3 +133,67 @@ end)
 This pattern ensures that your resources are always kept up-to-date and can be reloaded easily whenever required. By standardizing this approach, it's easier to manage and maintain resources across different add-ons and functionalities.
 
 Remember, the `materials.lua` library streamlines material handling by either fetching resources live over the web or using cached versions, ensuring a balanced blend of performance and up-to-dateness. Make sure to utilize the provided functionalities correctly to maximize its benefits.
+
+# SQL Integration with jlib
+
+The SQL module in jlib (`jlib.SQL`) provides functionality to set up, connect, and interact with a MySQL database using the `mysqloo` library. It streamlines the process of querying, table creation, and data escaping in a MySQL database environment.
+
+## Configuration
+
+Before using the module, set the following configurations as per your MySQL database details:
+
+* `jlib.SQL.Host`: Database host. Defaults to an empty string.
+* `jlib.SQL.Username`: Database username. Defaults to an empty string.
+* `jlib.SQL.Password`: Database password. Defaults to an empty string.
+* `jlib.SQL.Database`: Name of the database. Defaults to an empty string.
+* `jlib.SQL.Port`: Port number for the database connection. Defaults to `3306`.
+
+## Connection Handling
+
+Upon setting up the connection configurations, `jlib.SQL` attempts to connect to the specified MySQL database.
+
+* **On Successful Connection**: The module will print a success message in the console and run the `jlib.SQL.CreateDatabases` hook. This allows for custom actions to be executed upon a successful database connection.
+
+  ```lua
+  hook.Add("jlib.SQL.CreateDatabases", "YourFunctionIdentifier", function()
+      -- Your code here
+  end)
+  ```
+
+* **On Connection Failure**: The module will print an error message with the reason for the failure.
+
+## Functions
+
+### jlib.SQL.Query(query, func, singleRow)
+
+Executes a specified SQL query on the connected MySQL database.
+
+**Parameters**:
+
+* `query`: The SQL query string to execute.
+* `func` (optional): A callback function that processes the data from the query. If `singleRow` is true, only the first row of the result is passed to the function.
+* `singleRow` (optional): Boolean flag. If true, only the first row of the result will be processed.
+
+### jlib.SQL.CreateTables(tableName, sqlLiteQuery, mySqlQuery)
+
+Creates a table in the connected MySQL database if it doesn't exist.
+
+**Parameters**:
+
+* `tableName`: Name of the table to be created or validated.
+* `sqlLiteQuery`: The SQLite query string.
+* `mySqlQuery` (optional): The MySQL query string. If not provided, `sqlLiteQuery` is used.
+
+### jlib.SQL.Escape(text)
+
+Escapes the provided text to make it safe for use in SQL queries.
+
+**Parameters**:
+
+* `text`: The string to be escaped.
+
+**Returns**: The escaped string.
+
+## Alias
+
+For convenience, an alias `jQuery` has been provided to `jlib.SQL` for easier reference in code.
