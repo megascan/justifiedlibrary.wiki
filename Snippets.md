@@ -198,7 +198,6 @@ Escapes the provided text to make it safe for use in SQL queries.
 
 For convenience, an alias `jQuery` has been provided to `jlib.SQL` for easier reference in code.
 
-## Response:
 # Notifications
 
 The `sv_notifications.lua` module, specifically designed for the server side (`Realm: Server`), offers a robust solution for networking messages from the server directly to the client. Apart from basic messaging, it also supports sending colors alongside the messages, which can be helpful in differentiating and emphasizing specific parts of the messages. This module is perfect for broadcasting server messages to all players or for sending individual notifications to specific clients.
