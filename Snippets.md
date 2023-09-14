@@ -197,3 +197,64 @@ Escapes the provided text to make it safe for use in SQL queries.
 ## Alias
 
 For convenience, an alias `jQuery` has been provided to `jlib.SQL` for easier reference in code.
+
+## Response:
+# Notifications
+
+The `sv_notifications.lua` module, specifically designed for the server side (`Realm: Server`), offers a robust solution for networking messages from the server directly to the client. Apart from basic messaging, it also supports sending colors alongside the messages, which can be helpful in differentiating and emphasizing specific parts of the messages. This module is perfect for broadcasting server messages to all players or for sending individual notifications to specific clients.
+
+**Date Created**: 07/03/2021 - 1:44 PM
+
+## meta:jlib\_message(...)
+
+```lua
+function meta:jlib_message(...)
+```
+
+Sends a notification message directly to the client associated with the given player instance.
+
+**Usage**:
+
+* `...`: The message content you wish to send. It can accept multiple arguments, including colors, which will be automatically applied to the subsequent text arguments until another color is specified.
+
+**Examples**:
+
+1. Sending a basic welcome message:
+
+```lua
+playerInstance:jlib_message("Welcome to the server!")
+```
+
+2. Sending a colorful welcome message:
+
+```lua
+playerInstance:jlib_message(Color(255,0,0), "Welcome ", Color(0,255,0), "to the server!")
+```
+
+## jlib.broadcast(...)
+
+```lua
+function jlib.broadcast(...)
+```
+
+Broadcasts a notification message to all connected clients.
+
+**Usage**:
+
+* `...`: The message content you wish to broadcast. It can accept multiple arguments, including colors, which will be automatically applied to the subsequent text arguments until another color is specified.
+
+**Examples**:
+
+1. Announcing server maintenance:
+
+```lua
+jlib.broadcast("Server maintenance starts in 10 minutes. Please save your progress.")
+```
+
+2. Colorful server announcement:
+
+```lua
+jlib.broadcast(Color(255,0,0), "Attention: ", Color(255,255,255), "Server maintenance", Color(0,255,0), " starts in 10 minutes. ", Color(255,255,0), "Please save your progress.")
+```
+
+With the added support for colors, this module not only simplifies server-to-client communications but also enhances the user experience by making the messages more visually engaging.
