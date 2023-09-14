@@ -80,3 +80,56 @@ jnet.send("YourAddon.Functionality", {1,2,3,4}, ply)
 
 jnet.send("YourAddon.Functionality", {1,2,3,4})
 ```
+
+# Materials
+
+The `materials.lua` module, exclusive to the client side (`Realm: Client`), is designed to simplify the process of creating live materials by leveraging the HTTP library. This is particularly useful when you need to fetch materials on-the-fly, ensuring up-to-date resources for your application.
+
+**Date Created**: 07/08/2021 - 11:00 AM
+
+## MATERIALS.Material(matName)
+
+```lua
+function MATERIALS.Material(matName)
+```
+
+Fetches a cached material instance given its name (`matName`). If the requested material is not found in the cache, it returns a default 'error' material.
+
+**Parameters**:
+
+* `matName`: The name of the material.
+
+**Returns**: The material instance or a default 'error' material if not found.
+
+## MATERIALS.CreateMaterial(matName, addOn, matUrl, matArgs)
+
+```lua
+function MATERIALS.CreateMaterial(matName, addOn, matUrl, matArgs)
+```
+
+Initializes and caches a material instance, either by retrieving it from a local cache or by downloading it from a given URL.
+
+**Parameters**:
+
+* `matName`: The name of the material.
+* `addOn`: The name of the add-on requesting the material instance.
+* `matUrl`: The URL to fetch the material if it's not already cached.
+* `matArgs` (optional): Additional arguments for the material, defaults to "smooth" if not provided.
+
+This function checks for a locally cached version of the material. If it exists and is valid, it directly uses it. If not, the material is fetched from the given URL, stored locally, and then added to the cache.
+
+## Custom Hooks and Commands
+
+To ensure the efficiency of the `jlib_reloadmaterials` command, developers should register their custom hook named `jlib.downloadResources` and make calls to `MATERIALS.CreateMaterial` within that hook. This design pattern makes sure that when the command is executed, all necessary resources are fetched and reloaded appropriately.
+
+**Example**:
+
+```lua
+hook.Add("jlib.downloadResources", "YourAddonName.DownloadMaterials", function()
+    MATERIALS.CreateMaterial("yourMaterialName", "YourAddonName", "http://yourmaterialurl.com/material.png")
+end)
+```
+
+This pattern ensures that your resources are always kept up-to-date and can be reloaded easily whenever required. By standardizing this approach, it's easier to manage and maintain resources across different add-ons and functionalities.
+
+Remember, the `materials.lua` library streamlines material handling by either fetching resources live over the web or using cached versions, ensuring a balanced blend of performance and up-to-dateness. Make sure to utilize the provided functionalities correctly to maximize its benefits.
